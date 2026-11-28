@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Funny Touch Robot</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #243b75, #080d20);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  color: #00eaff;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.robot {
+  width: min(85vw, 380px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s;
+  animation: floating 3s ease-in-out infinite;
+}
+
+.robot:active {
+  transform: scale(0.9);
+}
+
+.robot.talking {
+  animation: funnyDance 0.4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes funnyDance {
+  0% { transform: rotate(-5deg) scale(1.05); }
+  50% { transform: rotate(5deg) scale(1.1); }
+  100% { transform: rotate(-5deg) scale(1.05); }
+}
+
+.message {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffe66d;
+  margin: 15px;
+  min-height: 30px;
+}
+
+button {
+  background: #00d9ff;
+  color: #061020;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #00d9ff;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.small {
+  color: #b9c8ff;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤖 Funny Robot</h1>
+
+<div class="message" id="message">
+  Touch me! I have a surprise 😂
+</div>
+
+<img
+  src="robot.png"
+  alt="Funny cartoon robot"
+  class="robot"
+  id="robot"
+>
+
+<br>
+
+<button id="touchButton">
+  👆 TOUCH ME!
+</button>
+
+<p class="small">
+  Tap the robot to hear its funny voice!
+</p>
+
+<audio id="robotVoice" src="voice.mp3" preload="auto"></audio>
+
+<script>
+const robot = document.getElementById("robot");
+const button = document.getElementById("touchButton");
+const message = document.getElementById("message");
+const voice = document.getElementById("robotVoice");
+
+const messages = [
+  "Arey! Kya kar rahe ho 😂",
+  "Mujhe mat chhedo!",
+  "Haha! Khatarnak hai yaar!",
+  "Hello boss!",
+  "Ek baar aur touch karo!",
+  "Main robot hoon, joker nahi 🤣"
+];
+
+function playRobot() {
+  // Show a random funny message
+  const randomIndex = Math.floor(
+    Math.random() * messages.length
+  );
+
+  message.textContent = messages[randomIndex];
+
+  // Play your uploaded voice
+  voice.currentTime = 0;
+
+  voice.play().catch(() => {
+    message.textContent =
+      "Please tap again to play my voice!";
+  });
+
+  // Animate the robot
+  robot.classList.add("talking");
+
+  // Stop animation after 3 seconds
+  setTimeout(() => {
+    robot.classList.remove("talking");
+  }, 3000);
+}
+
+// Touch or click the character
+robot.addEventListener("pointerdown", playRobot);
+
+// Also use the button
+button.addEventListener("click", playRobot);
+</script>
+
+</body>
+</html>
