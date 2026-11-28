@@ -1,10 +1,11 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Funny Touch Robot</title>
+<title>Modi Bot - Funny Touch Robot</title>
 
 <style>
 * {
@@ -14,153 +15,218 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle, #243b75, #080d20);
+  background: linear-gradient(135deg, #07152f, #182d60, #080b1c);
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
-  overflow: hidden;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 25px 10px 10px;
 }
 
 h1 {
+  font-size: 32px;
   color: #00eaff;
   text-shadow: 0 0 15px #00eaff;
 }
 
+.subtitle {
+  color: #cbd5ff;
+}
+
+.robot-box {
+  margin: 20px auto;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+}
+
 .robot {
-  width: min(85vw, 380px);
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s;
-  animation: floating 3s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #00bfff);
 }
 
-.robot:active {
-  transform: scale(0.9);
+.robot.dance {
+  animation: dance 0.35s ease-in-out infinite;
 }
 
-.robot.talking {
-  animation: funnyDance 0.4s ease-in-out infinite;
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
-@keyframes floating {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes funnyDance {
-  0% { transform: rotate(-5deg) scale(1.05); }
-  50% { transform: rotate(5deg) scale(1.1); }
-  100% { transform: rotate(-5deg) scale(1.05); }
+@keyframes dance {
+  0% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(-7deg) scale(1.04);
+  }
 }
 
 .message {
-  font-size: 22px;
-  font-weight: bold;
+  margin: 15px auto;
+  min-height: 60px;
+  width: 90%;
+  max-width: 500px;
+  padding: 15px;
+  background: #ffffff12;
+  border: 1px solid #00d9ff;
+  border-radius: 18px;
   color: #ffe66d;
-  margin: 15px;
-  min-height: 30px;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px;
 }
 
 button {
-  background: #00d9ff;
-  color: #061020;
   border: none;
   border-radius: 30px;
-  padding: 15px 28px;
-  font-size: 18px;
+  padding: 15px 24px;
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 0 20px #00d9ff;
+  background: #00d9ff;
+  color: #061020;
+  box-shadow: 0 0 15px #00d9ff;
 }
 
 button:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
-.small {
-  color: #b9c8ff;
-  margin-top: 15px;
+.voice-button {
+  background: #d946ef;
+  color: white;
+  box-shadow: 0 0 15px #d946ef;
+}
+
+footer {
+  padding: 20px;
+  color: #aab8e8;
+  font-size: 14px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>🤖 Funny Robot</h1>
+<header>
+  <h1>🤖 Modi Bot</h1>
+  <p class="subtitle">Touch me... I have a funny surprise!</p>
+</header>
 
-<div class="message" id="message">
-  Touch me! I have a surprise 😂
+<div class="robot-box">
+
+  <img
+    src="robot.png"
+    id="robot"
+    class="robot"
+    alt="Funny cartoon robot"
+  >
+
 </div>
 
-<img
-  src="robot.png"
-  alt="Funny cartoon robot"
-  class="robot"
-  id="robot"
->
+<div class="message" id="message">
+  Namaste! Touch me 😂
+</div>
 
-<br>
+<div class="buttons">
 
-<button id="touchButton">
-  👆 TOUCH ME!
-</button>
+  <button id="touchButton">
+    👆 Touch Me!
+  </button>
 
-<p class="small">
-  Tap the robot to hear its funny voice!
-</p>
+  <button id="voiceButton" class="voice-button">
+    🔊 Play Voice
+  </button>
+
+</div>
 
 <audio id="robotVoice" src="voice.mp3" preload="auto"></audio>
 
+<footer>
+  Made with ❤️ by JONI
+</footer>
+
 <script>
 const robot = document.getElementById("robot");
-const button = document.getElementById("touchButton");
 const message = document.getElementById("message");
 const voice = document.getElementById("robotVoice");
 
-const messages = [
+const touchButton = document.getElementById("touchButton");
+const voiceButton = document.getElementById("voiceButton");
+
+const funnyMessages = [
   "Arey! Kya kar rahe ho 😂",
-  "Mujhe mat chhedo!",
   "Haha! Khatarnak hai yaar!",
-  "Hello boss!",
+  "Mujhe mat chhedo!",
+  "Hello boss! 🤖",
+  "Main robot hoon, joker nahi!",
   "Ek baar aur touch karo!",
-  "Main robot hoon, joker nahi 🤣"
+  "Aapka robot hazir hai!",
+  "Namaste! Jai Hind!"
 ];
 
-function playRobot() {
-  // Show a random funny message
-  const randomIndex = Math.floor(
-    Math.random() * messages.length
-  );
+let animationTimer;
 
-  message.textContent = messages[randomIndex];
-
-  // Play your uploaded voice
+function playVoice() {
   voice.currentTime = 0;
 
   voice.play().catch(() => {
     message.textContent =
-      "Please tap again to play my voice!";
+      "Voice play nahi hui. Dobara button dabao!";
   });
-
-  // Animate the robot
-  robot.classList.add("talking");
-
-  // Stop animation after 3 seconds
-  setTimeout(() => {
-    robot.classList.remove("talking");
-  }, 3000);
 }
 
-// Touch or click the character
-robot.addEventListener("pointerdown", playRobot);
+function touchRobot() {
+  const randomNumber = Math.floor(
+    Math.random() * funnyMessages.length
+  );
 
-// Also use the button
-button.addEventListener("click", playRobot);
+  message.textContent = funnyMessages[randomNumber];
+
+  robot.classList.remove("dance");
+
+  // Restart animation
+  void robot.offsetWidth;
+
+  robot.classList.add("dance");
+
+  clearTimeout(animationTimer);
+
+  animationTimer = setTimeout(() => {
+    robot.classList.remove("dance");
+  }, 2500);
+
+  playVoice();
+}
+
+robot.addEventListener("click", touchRobot);
+touchButton.addEventListener("click", touchRobot);
+voiceButton.addEventListener("click", playVoice);
 </script>
 
 </body>
